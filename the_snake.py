@@ -54,29 +54,29 @@ pygame.display.set_caption('Змейка')
 clock = pygame.time.Clock()
 
 
-# Базовый класс игрового объекта.
 class GameObject:
+    """Базовый класс игрового объекта."""
 
-    # Инициализирует позицию и цвет объекта.
     def __init__(self, body_color=None, position=CENTER_POSITION):
+        """Инициализирует позицию и цвет объекта."""
         self.position = position
         self.body_color = body_color
 
-    # Отрисовывает объект на игровом поле.
     def draw(self):
+        """Отрисовывает объект на игровом поле."""
         pass
 
 
-# Класс яблока, наследуемый от GameObject.
 class Apple(GameObject):
+    """Класс яблока, наследуемый от GameObject."""
 
-    # Инициализирует цвет яблока и задаёт случайную позицию.
     def __init__(self, body_color=APPLE_COLOR, occupied_positions=()):
+        """Инициализирует цвет яблока и задаёт случайную позицию."""
         super().__init__(body_color=body_color)
         self.randomize_position(occupied_positions)
 
-    # Устанавливает случайную позицию яблока вне занятых клеток.
     def randomize_position(self, occupied_positions=()):
+        """Устанавливает случайную позицию яблока вне занятых клеток."""
         occupied_set = set(occupied_positions)
         while True:
             new_position = (
@@ -87,18 +87,18 @@ class Apple(GameObject):
                 self.position = new_position
                 break
 
-    # Отрисовывает яблоко на игровом поле.
     def draw(self):
+        """Отрисовывает яблоко на игровом поле."""
         rect = pygame.Rect(self.position, (GRID_SIZE, GRID_SIZE))
         pygame.draw.rect(screen, self.body_color, rect)
         pygame.draw.rect(screen, BORDER_COLOR, rect, 1)
 
 
-# Класс змейки, наследуемый от GameObject.
 class Snake(GameObject):
+    """Класс змейки, наследуемый от GameObject."""
 
-    # Инициализирует начальное состояние змейки.
     def __init__(self, body_color=SNAKE_COLOR):
+        """Инициализирует начальное состояние змейки."""
         super().__init__(body_color=body_color)
         self.length = 1
         self.positions = [self.position]
@@ -106,14 +106,14 @@ class Snake(GameObject):
         self.next_direction = None
         self.last = None
 
-    # Обновляет направление движения змейки.
     def update_direction(self):
+        """Обновляет направление движения змейки."""
         if self.next_direction:
             self.direction = self.next_direction
             self.next_direction = None
 
-    # Обновляет координаты сегментов змейки при движении.
     def move(self):
+        """Обновляет координаты сегментов змейки при движении."""
         head_x, head_y = self.get_head_position()
         dx, dy = self.direction
         new_head = (
@@ -128,8 +128,8 @@ class Snake(GameObject):
         else:
             self.last = None
 
-    # Отрисовывает змейку на экране и затирает след.
     def draw(self):
+        """Отрисовывает змейку на экране и затирает след."""
         for position in self.positions[:-1]:
             rect = pygame.Rect(position, (GRID_SIZE, GRID_SIZE))
             pygame.draw.rect(screen, self.body_color, rect)
@@ -145,12 +145,12 @@ class Snake(GameObject):
             last_rect = pygame.Rect(self.last, (GRID_SIZE, GRID_SIZE))
             pygame.draw.rect(screen, BOARD_BACKGROUND_COLOR, last_rect)
 
-    # Возвращает текущие координаты головы змейки.
     def get_head_position(self):
+        """Возвращает текущие координаты головы змейки."""
         return self.positions[0]
 
-    # Сбрасывает змейку в начальное состояние после столкновения.
     def reset(self):
+        """Сбрасывает змейку в начальное состояние после столкновения."""
         self.length = 1
         self.positions = [CENTER_POSITION]
         self.position = CENTER_POSITION
@@ -160,8 +160,8 @@ class Snake(GameObject):
         screen.fill(BOARD_BACKGROUND_COLOR)
 
 
-# Обрабатывает нажатия клавиш пользователя.
 def handle_keys(game_object):
+    """Обрабатывает нажатия клавиш пользователя."""
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             pygame.quit()
@@ -173,8 +173,8 @@ def handle_keys(game_object):
             )
 
 
-# Запускает основной игровой цикл.
 def main():
+    """Запускает основной игровой цикл."""
     pygame.init()
     screen.fill(BOARD_BACKGROUND_COLOR)
 
